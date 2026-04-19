@@ -38,11 +38,11 @@ function parse_git_branch {
 PROMPT_DIRTRIM=0
 
 # For regular users, this gives a nice two-tone green
-PS1='\[\e[1;32m\]\u\[\e[m\]\[\e[0;32m\]@\h\[\e[m\] \[\e[1;34m\]`shortdir 25`\[\e[m\] \[\e[1;32m\]$(parse_git_branch)\[\e[1;32m\]\$\[\e[m\] \[\e[0;37m\]'
+PS1='\[\e[1;32m\]\u\[\e[m\]\[\e[1;34m\]@\[\e[m\]\[\e[0;32m\]\h\[\e[m\] \[\e[1;34m\]`shortdir 25`\[\e[m\] \[\e[1;32m\]$(parse_git_branch)\[\e[1;32m\]\$\[\e[m\] \[\e[0;37m\]'
 
 # For root, this provides a visual difference (two-tone red)
 if (( $EUID == 0 )); then
-    PS1='\[\e[1;31m\]\u\[\e[m\]\[\e[0;31m\]@\h\[\e[m\] \[\e[1;34m\]`shortdir 25`\[\e[m\] \[\e[1;32m\]$(parse_git_branch)\[\e[1;31m\]\$\[\e[m\] \[\e[0;37m\]'
+    PS1='\[\e[1;31m\]\u\[\e[m\]\[\e[1;34m\]@\[\e[m\]\[\e[1;31m\]\h\[\e[m\] \[\e[1;34m\]`shortdir 25`\[\e[m\] \[\e[1;32m\]$(parse_git_branch)\[\e[1;31m\]\$\[\e[m\] \[\e[0;37m\]'
 fi
 
 PATH="/usr/bin/npm:$PATH"
@@ -58,3 +58,7 @@ unset SSH_ASKPASS # Keeps windows from opening when pushing git repo
 # On a headless VM, use fbterm to allow 256-color display
 #[ -n "$FBTERM" ] && export TERM=fbterm
 
+
+
+# Load Angular CLI autocompletion.
+source <(ng completion script)
